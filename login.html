@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Shopee KW</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Gaya khusus halaman Login */
+        .login-wrapper {
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+        }
+        .shopee-logo {
+            color: #ee4d2d;
+            font-size: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+        .login-input:focus { border-color: #ee4d2d; }
+        .btn-login {
+            width: 100%;
+            background: #ee4d2d;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-login:hover { background: #d03e1f; }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            display: block;
+            color: #757575;
+            font-size: 12px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-app">
+        <div class="login-wrapper">
+            <div class="shopee-logo">
+                <i class="fa-solid fa-bag-shopping"></i><br>
+                <span style="font-size: 20px; font-weight: bold;">Login Penjual</span>
+            </div>
+
+            <input type="text" id="username" class="login-input" placeholder="ID Admin (Username)">
+            <input type="password" id="password" class="login-input" placeholder="Password">
+
+            <button onclick="cekLogin()" class="btn-login">LOG IN</button>
+            
+            <a href="index.html" class="back-link">Kembali ke Belanja</a>
+        </div>
+    </div>
+
+    <script>
+        function cekLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            // --- SETTING ID & PASSWORD DISINI ---
+            const ID_RAHASIA = "admin";       // Ganti sesuka hati
+            const PASS_RAHASIA = "admin123";  // Ganti sesuka hati
+            // ------------------------------------
+
+            if (user === ID_RAHASIA && pass === PASS_RAHASIA) {
+                // Beri "Tiket Masuk" (localStorage)
+                localStorage.setItem("status_login", "bos_toko");
+                alert("Login Berhasil! Selamat datang Bos.");
+                
+                // Pindah ke halaman Admin
+                window.location.href = "admin.html";
+            } else {
+                alert("ID atau Password Salah! Kamu siapa?");
+            }
+        }
+    </script>
+</body>
+</html>

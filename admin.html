@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Admin - Tambah Barang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> <style>
+<script>
+    // --- SKRIP SATPAM ---
+    // Cek apakah dia punya "Tiket" bernama 'status_login'
+    const status = localStorage.getItem("status_login");
+
+    if (status !== "bos_toko") {
+        alert("Eits! Kamu harus Login dulu.");
+        window.location.href = "login.html"; // Tendang ke login
+    }
+
+    // Fitur Logout (Opsional, buat tombol logout nanti)
+    function logout() {
+        localStorage.removeItem("status_login");
+        window.location.href = "login.html";
+    }
+</script>
+        /* Sedikit gaya tambahan khusus halaman admin */
+        .admin-container {
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12px; color: #555; margin-bottom: 5px; }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn-submit {
+            width: 100%;
+            background: #ee4d2d;
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #757575;
+            text-decoration: none;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-app">
+        <header class="app-header">
+            <h3 style="color: white; flex: 1;">Tambah Produk Baru</h3>
+        </header>
+
+        <div class="admin-container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-box-open" style="font-size: 50px; color: #ee4d2d;"></i>
+                <p style="font-size: 12px; color: #757575; margin-top: 10px;">Masukkan data barang jualanmu disini</p>
+            </div>
+<button onclick="logout()" style="width:100%; margin-top:10px; background:#555; color:white; padding:10px; border:none; border-radius:4px; cursor:pointer;">
+    LOGOUT (KELUAR)
+</button>
+
+            <div class="form-group">
+                <label>Nama Produk</label>
+                <input type="text" id="nama" class="form-control" placeholder="Contoh: Hijab Segiempat Polos">
+            </div>
+
+            <div class="form-group">
+                <label>Harga (Tanpa titik/rupiah)</label>
+                <input type="number" id="harga" class="form-control" placeholder="Contoh: 50000">
+            </div>
+            
+            <div class="form-group">
+                <label>Terjual (Pemanis)</label>
+                <input type="text" id="terjual" class="form-control" placeholder="Contoh: 100 Terjual">
+            </div>
+
+            <div class="form-group">
+                <label>Link Gambar (URL)</label>
+                <input type="text" id="gambar" class="form-control" placeholder="https://...">
+                <small style="color: #999; font-size: 10px;">Tips: Cari gambar di Google, Klik Kanan > Copy Image Address</small>
+            </div>
+
+            <button id="btn-simpan" class="btn-submit">UPLOAD BARANG</button>
+            <a href="index.html" class="btn-back">Kembali ke Halaman Utama</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // --- PASTE CONFIG FIREBASE KAMU DISINI (SAMA PERSIS DENGAN INDEX.HTML) ---
+  const firebaseConfig = {
+  apiKey: "AIzaSyAr935THmMBnqhk8iqoyADioA6V6bUc7p0",
+  authDomain: "shopeeku-47ce8.firebaseapp.com",
+  projectId: "shopeeku-47ce8",
+  storageBucket: "shopeeku-47ce8.firebasestorage.app",
+  messagingSenderId: "406288985282",
+  appId: "1:406288985282:web:a91ff4318b4d80147ddf5b",
+  measurementId: "G-MZRFZN0K9R"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // --- LOGIKA UPLOAD ---
+        document.getElementById('btn-simpan').addEventListener('click', () => {
+            // 1. Ambil data dari kotak input
+            const namaVal = document.getElementById('nama').value;
+            const hargaVal = document.getElementById('harga').value;
+            const terjualVal = document.getElementById('terjual').value;
+            const gambarVal = document.getElementById('gambar').value;
+
+            // 2. Cek jangan sampai kosong
+            if(namaVal == "" || hargaVal == "" || gambarVal == "") {
+                alert("Waduh, data tidak boleh kosong!");
+                return;
+            }
+
+            // 3. Format uang biar ada titiknya (Opsional, simpel dulu)
+            // Kita simpan apa adanya dulu.
+
+            // 4. Kirim ke Firebase Realtime Database
+            push(ref(db, 'produk'), {
+                nama: namaVal,
+                harga: hargaVal, // Biarkan angka dulu
+                terjual: terjualVal,
+                gambar: gambarVal
+            }).then(() => {
+                alert("Berhasil Upload! Cek halaman depan.");
+                // Kosongkan form lagi
+                document.getElementById('nama').value = "";
+                document.getElementById('harga').value = "";
+                document.getElementById('gambar').value = "";
+            }).catch((error) => {
+                alert("Gagal: " + error.message);
+            });
+        });
+    </script>
+</body>
+</html>

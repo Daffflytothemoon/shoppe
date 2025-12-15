@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee KW Super - Belajar Firebase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="mobile-app">
+        <header class="app-header">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Cari di Shopee KW...">
+                <i class="fa-solid fa-camera" style="color: #666;"></i>
+            </div>
+            <div class="header-icons">
+                <i class="fa-regular fa-comment-dots"></i> <i class="fa-solid fa-cart-shopping"></i>  </div>
+        </header>
+
+        <section class="wallet-section">
+            <div class="wallet-card">
+                <div class="wallet-balance">
+                    <h3><i class="fa-solid fa-wallet"></i> ShopeePay</h3>
+                    <div class="nominal" id="saldo-text" onclick="toggleSaldo()">Rp 450.000</div>
+                    <small style="font-size: 9px; cursor: pointer; opacity: 0.8;">Klik untuk intip</small>
+                </div>
+                <div class="wallet-actions">
+                    <div class="action-item">
+                        <i class="fa-solid fa-arrow-up"></i>Isi Saldo
+                    </div>
+                    <div class="action-item">
+                        <i class="fa-solid fa-paper-plane"></i>Transfer
+                    </div>
+                    <div class="action-item">
+                        <i class="fa-solid fa-qrcode"></i>Bayar
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #ffcccc; color: #d03e1f;"><i class="fa-solid fa-utensils"></i></div>
+                <span class="menu-text">ShopeeFood</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #ccf2ff; color: #0088cc;"><i class="fa-solid fa-mobile-screen"></i></div>
+                <span class="menu-text">Pulsa</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #e6ccff; color: #6600cc;"><i class="fa-solid fa-shirt"></i></div>
+                <span class="menu-text">Fashion</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #ccffcc; color: #00cc00;"><i class="fa-solid fa-basket-shopping"></i></div>
+                <span class="menu-text">Supermarket</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #ffebcc; color: #ff9900;"><i class="fa-solid fa-coins"></i></div>
+                <span class="menu-text">Hadiah</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #ffcccc; color: #ff3333;"><i class="fa-solid fa-tags"></i></div>
+                <span class="menu-text">Voucher</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #f2f2f2; color: #333;"><i class="fa-solid fa-gamepad"></i></div>
+                <span class="menu-text">Games</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon-box" style="border-color: #f2f2f2; color: #333;"><i class="fa-solid fa-ellipsis"></i></div>
+                <span class="menu-text">Lainnya</span>
+            </div>
+        </section>
+
+        <section class="flash-sale">
+            <div class="fs-header">
+                <div class="fs-title">KILAT SALE ⚡</div>
+                <div class="fs-timer">02 : 14 : 50</div>
+            </div>
+            <div class="fs-items">
+                <div class="fs-product">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200" class="fs-img">
+                    <div class="fs-price">Rp999</div>
+                    <div class="fs-bar"><div class="fs-fill"></div></div>
+                </div>
+                <div class="fs-product">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200" class="fs-img">
+                    <div class="fs-price">Rp5rb</div>
+                    <div class="fs-bar"><div class="fs-fill" style="width: 50%"></div></div>
+                </div>
+                 <div class="fs-product">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" class="fs-img">
+                    <div class="fs-price">Rp99rb</div>
+                    <div class="fs-bar"><div class="fs-fill" style="width: 20%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <div style="background: white; padding: 10px; position: sticky; top: 60px; z-index: 90; border-bottom: 1px solid #eee;">
+            <span style="color: var(--shopee-orange); font-weight: bold; border-bottom: 2px solid var(--shopee-orange); padding-bottom: 5px;">Rekomendasi</span>
+            
+     <a href="login.html" style="float: right; font-size: 10px; border: 1px solid #ddd; background: #fff; padding: 2px 5px; cursor: pointer; text-decoration: none; color: black;">
+    + Kelola Toko
+</a>
+            </button>
+        </div>
+
+        <section class="product-feed" id="wadah-produk">
+            <div style="grid-column: span 2; text-align: center; padding: 20px; color: grey;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Sedang memuat produk...
+            </div>
+        </section>
+
+<nav class="bottom-navbar">
+    <a href="#" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Beranda</span>
+    </a>
+
+    <a href="navbar/mall.html" class="nav-item">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Mall</span>
+    </a>
+
+    <a href="navbar/video.html" class="nav-item">
+        <i class="fa-solid fa-circle-play"></i>
+        <span>Video</span>
+    </a>
+
+    <a href="navbar/notifikasi.html" class="nav-item">
+        <i class="fa-solid fa-bell"></i>
+        <span>Notifikasi</span>
+    </a>
+
+    <a href="navbar/saya.html" class="nav-item active">
+        <i class="fa-solid fa-user"></i>
+        <span>Saya</span>
+    </a>
+</nav>
+    </div>
+<div id="loading-overlay">
+    <div class="spinner-container">
+        <div class="shopee-spinner"></div>
+        <div class="loading-text">Memuat...</div>
+    </div>
+</div>
+<script type="module">
+        // 1. Import Khusus Realtime Database
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // 2. PASTE CONFIG FIREBASE KAMU DISINI (YANG TADI)
+        const firebaseConfig = {
+  apiKey: "AIzaSyAr935THmMBnqhk8iqoyADioA6V6bUc7p0",
+  authDomain: "shopeeku-47ce8.firebaseapp.com",
+  projectId: "shopeeku-47ce8",
+  storageBucket: "shopeeku-47ce8.firebasestorage.app",
+  messagingSenderId: "406288985282",
+  appId: "1:406288985282:web:a91ff4318b4d80147ddf5b",
+  measurementId: "G-MZRFZN0K9R"
+};
+
+
+        // 3. Start Aplikasi
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app); // Sekarang pakai Realtime DB
+
+        // --- FUNGSI TAMPILKAN BARANG (REALTIME) ---
+        // Kelebihan Realtime DB: Kalau ada data baru, layar langsung berubah tanpa refresh!
+        const dbRef = ref(db, 'produk');
+        const wadah = document.getElementById('wadah-produk');
+
+        onValue(dbRef, (snapshot) => {
+            wadah.innerHTML = ""; // Bersihkan layar dulu
+            const data = snapshot.val();
+
+            if (!data) {
+                wadah.innerHTML = `<p style="grid-column: span 2; text-align:center;">Belum ada barang. Klik '+ Isi Barang'</p>`;
+                return;
+            }
+
+            // Loop data barang
+            Object.keys(data).forEach(key => {
+                const barang = data[key];
+                
+                // Masukkan ke HTML
+                wadah.innerHTML += `
+                    <div class="feed-card">
+                        <img src="${barang.gambar}" class="feed-card-img" style="width: 100%; height: 180px; object-fit: cover;">
+                        <div class="feed-info" style="padding: 8px;">
+                            <div class="feed-title" style="font-size: 12px; margin-bottom: 5px; height: 32px; overflow: hidden;">${barang.nama}</div>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                                <div class="feed-price" style="color: #ee4d2d; font-size: 14px; font-weight: bold;">Rp${barang.harga}</div>
+                                <div class="feed-sold" style="font-size: 10px; color: #757575;">${barang.terjual} Terjual</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+
+        // --- FUNGSI UPLOAD BARANG ---
+        const btnUpload = document.getElementById('btn-upload');
+        btnUpload.addEventListener('click', () => {
+            if(confirm("Isi data contoh ke Realtime Database?")) {
+                // Upload Barang 1
+                push(ref(db, 'produk'), {
+                    nama: "Sepatu Sneakers Keren Original",
+                    harga: "150.000",
+                    terjual: "10RB",
+                    gambar: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+                });
+                // Upload Barang 2
+                push(ref(db, 'produk'), {
+                    nama: "Kemeja Flanel Kotak Pria",
+                    harga: "89.000",
+                    terjual: "500",
+                    gambar: "https://images.unsplash.com/photo-1618331835717-801e976710b2?w=400"
+                });
+                // Upload Barang 3
+                push(ref(db, 'produk'), {
+                    nama: "Jam Tangan Mewah",
+                    harga: "250.000",
+                    terjual: "1RB",
+                    gambar: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+                });
+                alert("Berhasil! Data otomatis muncul.");
+            }
+        });
+    </script>
+
+
+  
+    <script>
+        // Fitur Sembunyikan Saldo
+        let hidden = false;
+        function toggleSaldo() {
+            const el = document.getElementById('saldo-text');
+            if(!hidden) {
+                el.innerText = "Rp * * * * * *";
+                hidden = true;
+            } else {
+                el.innerText = "Rp 450.000";
+                hidden = false;
+            }
+        }
+
+        // Navigasi Aktif
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+        // Ambil semua tombol navbar
+        const navLinks = document.querySelectorAll('.nav-item');
+        const loader = document.getElementById('loading-overlay');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Cek apakah tombol punya link tujuan (href)
+                const targetUrl = this.getAttribute('href');
+
+                // Jika link kosong (#) atau kita sudah di halaman itu (active), jangan lakukan apa-apa
+                if (targetUrl === '#' || targetUrl === '' || this.classList.contains('active')) {
+                    return; 
+                }
+
+                // 1. Tahan perpindahan halaman
+                e.preventDefault();
+
+                // 2. Munculkan loading
+                loader.style.display = 'flex';
+
+                // 3. Tunggu sebentar (misal 1000ms = 1 detik), lalu pindah
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 800); // Ubah 800 jadi 1500 kalau mau lebih lama
+            });
+        });
+    });
+</script>
+</body>
+</html>

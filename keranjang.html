@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang - LuxeStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><i class="fa-solid fa-layer-group"></i> LUXESTORE</a>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Koleksi</a>
+            </div>
+            <div class="nav-icons" style="display: flex; gap: 15px;">
+                <button class="icon-btn" id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container" style="margin-top: 2rem;">
+        <h2 class="section-title" style="text-align: left;">Keranjang Belanja</h2>
+
+        <div class="checkout-grid"> <div class="cart-items">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Harga</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="cart-product-info">
+                                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=60" class="cart-thumb" alt="Sepatu">
+                                    <div>
+                                        <strong>Nike Air Red</strong><br>
+                                        <small class="category">Size: 42</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Rp 2.500.000</td>
+                            <td><input type="number" value="1" class="qty-input" style="width: 50px;"></td>
+                            <td style="font-weight: bold;">Rp 2.500.000</td>
+                            <td><button class="icon-btn" style="color: #ef4444;"><i class="fa-solid fa-trash"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="order-summary">
+                <h3>Ringkasan</h3>
+                <div class="summary-row" style="margin-top: 1rem;">
+                    <span>Subtotal</span>
+                    <span>Rp 2.500.000</span>
+                </div>
+                <div class="summary-row">
+                    <span>Pajak (10%)</span>
+                    <span>Rp 250.000</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>Rp 2.750.000</span>
+                </div>
+                <a href="checkout.html" class="cta-btn" style="width: 100%; text-align: center; margin-top: 1.5rem;">Checkout</a>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    const themeBtn = document.getElementById('theme-toggle');
+    const icon = themeBtn.querySelector('i');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
+    }
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
+        } else {
+            localStorage.setItem('theme', 'light');
+            icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
+        }
+    });
+</script>
+</body>
+</html>
